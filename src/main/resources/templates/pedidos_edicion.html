@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="">
+<meta name="author"
+	content="Mark Otto, Jacob Thornton, and Bootstrap contributors">
+<meta name="generator" content="Hugo 0.84.0">
+	<title>AgroBalt</title>
+	<link rel="icon" href="/assets/brand/agro_logo.png" type="image/png">
+
+<link rel="canonical"
+	href="https://getbootstrap.com/docs/5.0/examples/dashboard/">
+
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<!-- Bootstrap core CSS -->
+<link href="/assets/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+.bd-placeholder-img {
+	font-size: 1.125rem;
+	text-anchor: middle;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	user-select: none;
+}
+
+@media ( min-width : 768px) {
+	.bd-placeholder-img-lg {
+		font-size: 3.5rem;
+	}
+}
+</style>
+
+<!-- Custom styles for this template -->
+<link href="/css/dashboard.css" rel="stylesheet">
+
+
+<!-- jQuery -->
+<script
+	src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"
+	type="text/javascript"></script>
+
+<!-- script correspondiente -->
+<script src="/js/pedidos.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+	$(document).ready(function() {
+		cargarDatos();
+		cargarProductos();
+	});
+</script>
+</head>
+<body>
+
+	<header
+		class="navbar navbar-dark sticky-top bg-dark flex-md-nowrap p-0 shadow">
+		<a class="navbar-brand col-md-3 col-lg-2 me-0 px-3" href="#"><i class="fas fa-leaf" style="color: #28a745;"></i>AgroBalt</a>
+		<button class="navbar-toggler position-absolute d-md-none collapsed"
+			type="button" data-bs-toggle="collapse" data-bs-target="#sidebarMenu"
+			aria-controls="sidebarMenu" aria-expanded="false"
+			aria-label="Toggle navigation">
+			<span class="navbar-toggler-icon"></span>
+		</button>
+		
+	</header>
+
+	<div class="container-fluid">
+		<div class="row">
+			<nav id="sidebarMenu"
+				class="col-md-3 col-lg-2 d-md-block bg-light sidebar collapse">
+				<div class="position-sticky pt-3">
+					<ul class="nav flex-column">
+						<li class="nav-item"><a class="nav-link"
+												aria-current="page" href="/agrobalt"> <i class="fas fa-home"></i> Dashboard
+						</a></li>
+						<li class="nav-item"><a class="nav-link active"
+												href="/agrobalt/ventas"> <i class="fas fa-shopping-cart"></i>
+							Ventas
+						</a></li>
+
+
+						<li class="nav-item"><a class="nav-link"
+												href="/agrobalt/insumos"><i class="fas fa-boxes"></i>
+							Insumos
+						</a></li>
+						<li class="nav-item"><a class="nav-link"
+												href="/agrobalt/actividades"> <i class="fas fa-tasks"></i>
+							Actividades
+						</a></li>
+						<li class="nav-item"><a class="nav-link"
+												href="/agrobalt/plantaciones">
+							<i class="fas fa-seedling"></i>
+							Plantaciones
+						</a></li>
+						<li class="nav-item"><a class="nav-link"
+												href="/agrobalt/productos"> <i class="fas fa-cube"></i>
+							Productos
+						</a></li>
+						<li class="nav-item"><a class="nav-link"
+												href="/agrobalt/clientes"> <i class="fas fa-users"></i>
+							Clientes
+						</a></li>
+					</ul>
+
+
+
+				</div>
+			</nav>
+
+			<main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+				<!--  ${venta.fecha} ${venta.cobrado}  -->
+
+				<div id="idmensaje"></div>
+
+				<div class="container">
+					<div class="row">
+						<div class="col">
+							<span style="font-size: 1.2em; font-weight: bold;">Detalle de la venta <br>
+							</span>id:
+							<span id="idventa" style="font-size: 1.2em; color: #007bff;" th:text="${venta.id}"></span><br>
+							cliente:<strong style="font-size: 1.3em; color: #28a745;" th:text="${venta.cliente.nombre}"></strong><br>
+							fecha:<span id="fecha" style="font-size: 1.2em; color: #6c757d;" th:text="${venta.fecha}"></span><br>
+							estado de venta:<span style="font-size: 1.2em; font-weight: bold; color: #dc3545;" th:text="${venta.cobrado}"></span><br>
+
+							<select id="venta_estado" onchange="setEstado()">
+								<option selected>Editar estado</option>
+								<option value="0">Abierta</option>
+								<option value="1">Pago registrado</option>
+							</select>
+
+						</div>
+						<div class="col">
+							<div id="registrar_venta" class="my-2">
+
+								<!-- registrar venta -->
+
+								<!-- producto  -->
+								<div class="mb-3">
+
+									<label for="exampleInputEmail1" class="form-label">Producto</label>
+									<select class="form-select" id="inputSelectProducto"
+											onchange="cargarPlantacionesPorProducto()">
+										<option selected>Seleccione producto</option>
+
+									</select>
+									<span id="validacion_producto" style="color: red;display: none;" > Debe seleccionar un producto </span>
+								</div>
+
+
+								<!-- plantacion -->
+								<div class="mb-3">
+
+									<label for="exampleInputEmail1" class="form-label">Plantacion</label>
+									<select class="form-select" id="inputSelectPlantacion">
+										<option selected>Seleccione plantacion</option>
+
+									</select>
+								</div>
+
+								<!-- cantidad -->
+								<div class="mb-3">
+									<label for="exampleInputEmail1" class="form-label">Cantidad</label>
+									<input type="number" class="form-control" id="idcantidad" />
+									<span id="validacion_cantidad" style="color: red;display: none;" > Ingrese una cantidad validad </span>
+								</div>
+
+
+
+								<button type="button" onclick="agregarPedido()"
+										class="btn btn-success">Agregar pedido</button>
+
+							</div>
+
+						</div>
+					</div>
+				</div>
+
+
+				<table id="table" class="table table-bordered">
+					<thead>
+						<tr>
+							<th scope="col">#</th>
+							<th scope="col">Producto</th>
+							<th scope="col">Cantidad</th>
+							<th scope="col">Precio unitario</th>
+							<th scope="col">Total</th>
+							<th scope="col">Opciones</th>
+						</tr>
+
+					</thead>
+					<tbody>
+
+					</tbody>
+
+				</table>
+
+				<div class="d-grid gap-2 d-md-flex justify-content-md">
+
+					<!--<a href="#" th:onclick="'registrarPago(\'' + ${venta.id} + '\');'"
+						class="btn btn-success">Registrar pago</a>--> <a href="#"
+						onclick="goBack()" class="btn btn-primary">Regresar</a>
+					<button class="btn btn-danger" type="button" onclick="cancelarVenta()">Cancelar venta</button>
+				</div>
+			</main>
+		</div>
+	</div>
+
+	<!-- scripts de la plantilla -->
+	<script src="/assets/dist/js/bootstrap.bundle.min.js"></script>
+
+	<script
+		src="https://cdn.jsdelivr.net/npm/feather-icons@4.28.0/dist/feather.min.js"
+		integrity="sha384-uO3SXW5IuS1ZpFPKugNNWqTZRRglnUJK6UAZ/gxOX80nxEkN9NcGZTftn6RzhGWE"
+		crossorigin="anonymous"></script>
+	<script
+		src="https://cdn.jsdelivr.net/npm/chart.js@2.9.4/dist/Chart.min.js"
+		integrity="sha384-zNy6FEbO50N+Cg5wap8IKA4M/ZnLJgzc6w2NqACZaK0u0FXfOWRRJOnQtpZun8ha"
+		crossorigin="anonymous"></script>
+
+	<script src="/dashboard.js"></script>
+
+</body>
+</html>
